@@ -41,7 +41,7 @@
 # MAGIC 3. **No.** Auto Loader tracks files by path in its RocksDB registry and processes each **once**.
 # MAGIC    Modifying a file in place means the change is never picked up — write a new file instead.
 # MAGIC    (`cloudFiles.allowOverwrites = true` changes this, at the cost of possible duplicates.)
-# MAGIC 4. **No** — they are mutually exclusive. Set one.
+# MAGIC 4. Yes, can be used, When used together with cloudFiles.maxFilesPerTrigger, Databricks consumes up to the lower limit of cloudFiles.maxFilesPerTrigger or cloudFiles.maxBytesPerTrigger, whichever is reached first. 
 # MAGIC 5. `Trigger.Once` (deprecated). `Trigger.AvailableNow` uses multiple batches and honours limits.
 # MAGIC 6. **Append** and **complete** only. Update requires `foreachBatch`.
 # MAGIC 7. `foreachBatch` → the whole micro-batch as a **batch DataFrame** + `batchId`.
